@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply antialiased text-[#202124] bg-white;
+        font-family: "Roboto", "Arial", sans-serif;
+    }
+}
+
+@layer components {
+    /* Google Material Buttons */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 bg-[#1a73e8] text-white px-6 py-2 rounded-full text-sm font-medium transition-colors hover:bg-[#1b66c9] hover:shadow-md focus:bg-[#1b66c9] focus:shadow-md disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-2 bg-transparent text-[#1a73e8] border border-[#dadce0] px-6 py-2 rounded-full text-sm font-medium transition-colors hover:bg-[#f8fafd] hover:border-[#d2e3fc] focus:bg-[#f8fafd];
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 bg-transparent text-[#5f6368] px-4 py-2 rounded-md text-sm font-medium transition-colors hover:bg-[#f1f3f4] hover:text-[#202124];
+    }
+
+    .input-field {
+        @apply w-full px-4 py-3 bg-white border border-[#dadce0] rounded-md text-[15px] text-[#202124] transition-colors outline-none hover:border-[#202124] focus:border-[#1a73e8] focus:border-2 focus:ring-0;
+    }
+
+    /* Used for login cards etc */
+    .material-card {
+        @apply bg-white border border-[#dadce0] rounded-lg shadow-sm;
+    }
+
+    .doc-card {
+        @apply block bg-white border border-[#dadce0] rounded-md overflow-hidden transition-colors hover:border-[#1a73e8] relative;
+    }
+
+    /* Google Badges */
+    .badge {
+        @apply inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider;
+    }
+    .badge-owner {
+        @apply bg-[#e8f0fe] text-[#1a73e8];
+    }
+    .badge-editor {
+        @apply bg-[#e6f4ea] text-[#137333];
+    }
+    .badge-viewer {
+        @apply bg-[#f1f3f4] text-[#5f6368];
+    }
+
+    .section-title {
+        @apply text-[16px] font-medium text-[#202124] flex items-center gap-2;
+    }
+
+    .spinner {
+        @apply inline-block w-5 h-5 border-2 border-transparent border-t-current rounded-full animate-spin;
+    }
+
+    .dropdown-menu {
+        @apply bg-white rounded-md border border-[#dadce0] shadow-lg py-2 overflow-hidden origin-top-right;
+    }
+
+    .dropdown-item {
+        @apply flex items-center gap-3 w-full px-4 py-2 text-[14px] text-[#3c4043] hover:bg-[#f1f3f4] transition-colors cursor-pointer;
+    }
+}
+
+/* Google Docs TipTap Editor Canvas Styles */
+.editor-paper-padding {
+    /* The grey background behind the paper */
+    background-color: #f8f9fa;
+}
+
+.editor-paper-padding .ProseMirror {
+    /* The actual white paper */
+    @apply bg-white mx-auto shadow-sm border border-[#dadce0];
+    width: 100%;
+    max-width: 816px; /* Approx 8.5 inches at 96dpi */
+    min-height: 1056px; /* Approx 11 inches */
+    padding: 1in; /* Standard 1 inch margins */
+    outline: none;
+    color: #000000;
+    font-size: 11pt;
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+    color: #9aa0a6;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+.ProseMirror h1 {
+    @apply text-[24pt] font-normal mt-0 mb-[6pt] text-black leading-tight;
+}
+
+.ProseMirror h2 {
+    @apply text-[18pt] font-normal mt-0 mb-[6pt] text-black leading-tight;
+}
+
+.ProseMirror h3 {
+    @apply text-[14pt] font-normal mt-0 mb-[6pt] text-[#434343] leading-tight;
+}
+
+.ProseMirror a {
+    @apply text-[#1155cc] underline cursor-text;
+}
+
+.ProseMirror ul {
+    @apply list-disc list-outside mb-0 ml-[0.5in];
+}
+
+.ProseMirror ol {
+    @apply list-decimal list-outside mb-0 ml-[0.5in];
+}
+
+.ProseMirror blockquote {
+    @apply border-l-4 border-[#c7c7c7] pl-4 text-[#666666] my-4;
+}
+
+.ProseMirror code {
+    @apply bg-[#f1f3f4] text-[#202124] px-1 py-0.5 font-mono text-[10pt];
+}
+
+.ProseMirror pre {
+    @apply bg-[#f1f3f4] text-[#202124] p-4 font-mono text-[10pt] my-4;
+}
+
+.ProseMirror pre code {
+    @apply bg-transparent p-0;
+}
+
+.ProseMirror hr {
+    @apply border-t border-[#dadce0] my-6;
+}
+
+.ProseMirror p {
+    @apply m-0 mb-[11pt];
+}
